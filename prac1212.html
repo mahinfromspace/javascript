@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .box {
+        width: 100px;
+        height: 100px;
+        background-color: red;
+    }
+
+    .box2 {
+        width: 100px;
+        height: 100px;
+        background-color: rgb(103, 65, 65) !important;
+    }
+</style>
+
+<body>
+
+    <form onsubmit="auth(event)">
+        <input type="text" name="" id="totalHours" placeholder="Enter the amount of hours you worked">
+        <!-- <input type="number" name="" id="totalDays"> -->
+        <input type="number" name="" id="basicWage">
+        <input type="submit" value="Click">
+    </form>
+    <div class="box" id="box">
+
+    </div>
+    <script>
+        function auth() {
+            event.preventDefault();
+            let totalHours = document.getElementById("totalHours").value
+            // let totalDays = document.getElementById("totalDays").value
+            let basicWage = document.getElementById("basicWage").value
+
+            var salary = totalHours * basicWage
+
+            document.getElementById("box").innerHTML = salary
+            // if (user_input == 1) {
+            //     document.getElementById("box").innerHTML = "<h1>Hello</h1>"
+            // } else {
+            //     document.getElementById("box").classList.add("box2")
+
+            // }
+        }
+
+
+    </script>
+</body>
+
+</html>

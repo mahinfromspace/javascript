@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px
+        }
+
+        .wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wrap1 {
+            display: none;
+        }
+
+        .wrap2 {
+            display: none;
+        }
+
+        .wrap3 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap" id="wrap">
+        <h1>Login here</h1>
+        <form action="" id="form" onsubmit="submiting(event)">
+            <input type="email" id="email">
+            <input type="password" id="password">
+            <input type="submit" value="Submit here">
+            <div class="warning" id="warning" style="color:red"></div>
+        </form>
+    </div>
+    <div class="wrap2" id="wrap2">
+        <h1>Dashboard</h1>
+        <div class="dashboard">
+            <h1 id="deposited">Deposited:</h1>
+            <h1 id="withdrawn">Withdrawn:</h1>
+            <h1 id="balance">Balance:</h1>
+        </div>
+        <form action="" id="form2" onsubmit="transaction(event)">
+            <input type="number" id="deposit" placeholder="Deposit amound">
+            <input type="number" id="withdraw">
+
+            <input type="submit" value="Submit here">
+        </form>
+        <div class="transactions">
+            <h1>
+                Transactions:
+            </h1>
+            <div class="transactionList" id="transactionList">
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var balance = 0
+        document.getElementById("balance").innerHTML = "Balance: $" + balance;
+        var withdrawn = 0
+        document.getElementById("withdrawn").innerHTML = "Withdrawn: $" + withdrawn;
+        var deposited = 0
+        document.getElementById("deposited").innerHTML = "Deposited: $" + deposited;
+        function submiting(event) {
+            event.preventDefault();
+            var defaultEmail = "mahin@gmail.com";
+            var defaultPassword = "1234";
+            var inputEmail = document.getElementById("email").value;
+            var inputPassword = document.getElementById("password").value;
+            if (inputEmail == defaultEmail && inputPassword == defaultPassword) {
+                document.getElementById("wrap2").classList.remove("wrap2")
+                document.getElementById("wrap2").classList.add("wrap3")
+                document.getElementById("wrap").classList.remove("wrap")
+                document.getElementById("wrap").classList.add("wrap1")
+            } else {
+                document.getElementById("warning").innerHTML = "Invalid email or password";
+            }
+
+        }
+        function addTrans(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            document.getElementById("transactionList").appendChild(div);
+        }
+        function transaction(event) {
+            event.preventDefault();
+            var depositAmount = document.getElementById("deposit").value;
+            var withdrawAmount = document.getElementById("withdraw").value;
+            balance = balance + (depositAmount - withdrawAmount);
+            document.getElementById("balance").innerHTML = "Balance: $" + balance;
+            withdrawn = withdrawAmount;
+            deposited = depositAmount;
+            document.getElementById("withdrawn").innerHTML = "Withdrawn: $" + withdrawn;
+            document.getElementById("deposited").innerHTML = "Deposited: $" + deposited;
+
+            if (withdrawAmount != 0) {
+                addTrans("- $" + withdrawAmount + "\n");
+            }
+            if (depositAmount != 0) {
+                addTrans("+ $" + depositAmount + "\n");
+            }
+            withdrawAmount = 0;
+            depositAmount = 0;
+        }
+
+    </script>
+
+</body>
+
+</html>

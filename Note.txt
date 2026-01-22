@@ -1,0 +1,37 @@
+L12
+
+1. var x = 15.5
+    x = parseInt(x)
+    x = parseFloat(x)
+    x = 15.555555555
+    x.toFixed(2)
+    x = 15.55
+2. Math.abs()
+    x = -5
+    x = x.Math.abs()
+    x = 5
+3. Math.round()
+    x = 5.4545
+    x = Math.round(x)
+    x = 5
+4. Math.ceil()
+    x = 5.4545
+    x = Math.ceil(x)
+    x = 6
+5. Math.floor()
+    x = 5.99
+    x = Math.floor(x)
+    x = 5
+6. var date = new Date (1972-12-26)
+
+L13
+
+1. listarray = [2, 3, 4]
+    listarray.push(2)
+    listarray = [2, 3, 4, 2]
+2. listarray.pop() //will remove the last one
+3. listarray.shift() - deletes the first element
+4. listarray.unshift(1) - will add in the first element
+5. listarray.length
+6. listarray.slice(0,1) = 2 - keeps the original
+7.listarray.splice(0,1) = 2 changes the orignal

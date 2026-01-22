@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Let's see how Document Object Model or DOM Works!</h1>
+    <article>
+        <h3>article - 1</h3>
+        <p class="author">Author - 1</p>
+        <p class="description">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Atque nobis, excepturi vero
+            aliquid sit perferendis. Officia quos maxime vel iste eaque quasi sint error saepe. Expedita voluptates ut
+            eum dolore?</p>
+    </article>
+    <article class="outlier">
+        <h3>article - 2</h3>
+        <p class="author">Author - 2</p>
+        <p class="description">Assumenda eaque temporibus molestiae nobis reprehenderit debitis asperiores fuga,
+            voluptate nostrum amet dolorem ducimus est perferendis perspiciatis obcaecati, commodi facilis voluptas
+            laboriosam, laborum consequuntur harum sed? Velit repellat ea placeat.</p>
+    </article>
+    <article class="outlier">
+        <h3>article - 3</h3>
+        <p class="author">Author - 3</p>
+        <p class="description">Nam veritatis libero, quo fugiat dolorum ipsam perferendis soluta facilis quibusdam dicta
+            deleniti obcaecati voluptatum minus cum. Deserunt, provident dolores maxime laudantium voluptate veniam
+            labore nostrum sit nisi quae reiciendis!</p>
+    </article>
+    <button onclick="authorsControl(event)">Click me</button>
+    <script>
+        function authorsControl(event) {
+            event.preventDefault();
+            var authors = document.querySelectorAll(".outlier h3");
+            for (i = 0; i < authors.length; i++) {
+                let element = authors[i];
+                console.log(element.innerHTML);
+                element.style.color = "green";
+                element.style.backgroundColor = "tomato";
+                element.style.width = "300px";
+                element.style.textAlign = "center";
+
+            }
+        }
+    </script>
+</body>
+
+</html>

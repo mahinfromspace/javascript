@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 40px
+        }
+
+        .boxes {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            gap: 10px
+        }
+
+        .screen {
+            width: 430px;
+            height: 200px;
+            background-color: rgba(255, 0, 0, 0.589);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="screen">
+            <h1></h1>
+        </div>
+        <div class="boxes">
+            <div class="box" id="one"><button>1</button></div>
+            <div class="box" id="two"><button>2</button></div>
+            <div class="box"><button>3</button></div>
+            <div class="box" id="plus"><button>+</button></div>
+            <div class="box"><button>4</button></div>
+            <div class="box"><button>5</button></div>
+            <div class="box"><button>6</button></div>
+            <div class="box"><button>-</button></div>
+            <div class="box"><button>7</button></div>
+            <div class="box"><button>8</button></div>
+            <div class="box"><button>9</button></div>
+            <div class="box"><button>*</button></div>
+            <div class="box"><button>0</button></div>
+            <div class="box"><button>/</button></div>
+            <div class="box" id="equal"><button>=</button></div>
+
+        </div>
+    </div>
+    <script>
+        let screen = document.querySelector(".screen h1");
+        let numOne = 0
+        let numTwo = 0
+        let result = 0
+        let sign = 0
+        document.querySelector("#one").addEventListener("click", function (event) {
+            event.preventDefault();
+            screen.innerHTML += "1";
+            numOne = 1;
+        })
+        document.querySelector("#two").addEventListener("click", function (event) {
+            event.preventDefault();
+            screen.innerHTML += "2";
+
+        })
+        document.querySelector("#plus").addEventListener("click", function (event) {
+            event.preventDefault();
+            sign = "+";
+
+
+        })
+        document.querySelector("#equal").addEventListener("click", function (event) {
+            event.preventDefault();
+
+
+
+        })
+    </script>
+</body>
+
+</html>
